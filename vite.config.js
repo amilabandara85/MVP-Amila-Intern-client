@@ -38,41 +38,72 @@ if (!fs.existsSync(certFilePath) || !fs.existsSync(keyFilePath)) {
 const target = env.ASPNETCORE_HTTPS_PORT ? `https://localhost:${env.ASPNETCORE_HTTPS_PORT}` :
     env.ASPNETCORE_URLS ? env.ASPNETCORE_URLS.split(';')[0] : 'https://localhost:7267';
 
+
 // https://vitejs.dev/config/
+//export default defineConfig({
+//    plugins: [plugin(), tailwindcss()],
+//    resolve: {
+//        alias: {
+//            '@': fileURLToPath(new URL('./src', import.meta.url))
+//        }
+//    },
+
+//redux....
+
 export default defineConfig({
+
     plugins: [plugin(), tailwindcss()],
+
     resolve: {
+        // Fixes the "Invalid hook call" by forcing all modules to use the same React copy
         alias: {
+            'react': path.resolve(__dirname, 'node_modules/react'),
+            'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
+            // Removed the commented out/unused line
             '@': fileURLToPath(new URL('./src', import.meta.url))
         }
-    },
+    }, // <-- COMMA ADDED HERE TO FIX SYNTAX ERROR!
+
+    //..........................
+
     server: {
         proxy: {
             '^/weatherforecast': {
-                target,
+                target, 
                 secure: false
             },
-            
+
+            '/api': {
+                target: 'https://localhost:7267',
+                changeOrigin: true,
+                secure: false,
+            },
+
             '^/stores': {
-                target,
+                target: 'https://localhost:7267',
+                changeOrigin: true,
                 secure: false
             },
 
             '^/customers': {
-                target,
+                target: 'https://localhost:7267',
+                changeOrigin: true,
                 secure: false
+
             },
 
             '^/products': {
-                target,
+                target: 'https://localhost:7267',
+                changeOrigin: true,
                 secure: false
             },
 
             '^/saless': {
-                target,
+                target: 'https://localhost:7267',
+                changeOrigin: true,
                 secure: false
             }
-            
+
         },
         port: parseInt(env.DEV_SERVER_PORT || '55676'),
         https: {
@@ -80,4 +111,4 @@ export default defineConfig({
             cert: fs.readFileSync(certFilePath),
         }
     }
-})
+});

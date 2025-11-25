@@ -2,7 +2,9 @@ import React, {useState} from 'react';
 import '../../styles/globalcolour.css';
 import '../../styles/globalcomponents.css';
 
-export function AddCustomer({show, onClose, onAdd}) {
+//export function AddCustomer({show, onClose, onAdd}) {
+function AddCustomer({ show, onClose, onAdd }) {
+
     const [name, setName] = useState('');
     const [address,setAddress] = useState('');
 
@@ -40,7 +42,7 @@ export function AddCustomer({show, onClose, onAdd}) {
                         />
                 </div>
                 <div className="form-group">
-                    <lable htmlFor="address">ADDRESS</lable>
+                    <label htmlFor="address">ADDRESS</label>
                     <input
                     type="text"
                     id="address"
