@@ -27,24 +27,24 @@ export class NavMenu extends Component {
         return (
 
             <nav className="navbar">
-                <div className="navbar-brand">Amila Onboarding</div>
+               {/* //<div className="navbar-brand">Amila Onboarding</div>*/}
                 <ul className="navbar-nav">
                     {/* Notice the active link text is changed to "Stores" for this view */}
-                    <li>
-                        <Link to="/NavMenu">Home</Link>
-                     </li>
-                     <li>
-                        <Link to="/CustomerTable">Customer</Link>
-                     </li>
-                    <li>
-                        <a href="#">Products</a>
-                        </li>
-                    <li>
-                        <Link to="/StoreTable">Stores</Link>
-                        </li>
-                    <li>
-                        <a href="#">Sales</a>
-                        </li>
+                    {/*<li>*/}
+                    {/*    <Link to="/NavMenu">Home</Link>*/}
+                    {/* </li>*/}
+                    {/* */}{/*<li>*/}
+                    {/* */}{/*   <Link to="/CustomerTable">Customer</Link>*/}
+                    {/* */}{/*</li>*/}
+                    {/*<li>*/}
+                    {/*    <a href="#">Products</a>*/}
+                    {/*    </li>*/}
+                    {/*<li>*/}
+                    {/*    <Link to="/StoreTable">Stores</Link>*/}
+                    {/*    </li>*/}
+                    {/*<li>*/}
+                    {/*    <a href="#">Sales</a>*/}
+                    {/*    </li>*/}
                 </ul>
             </nav>
             
