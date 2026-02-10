@@ -1,9 +1,16 @@
 import { configureStore } from '@reduxjs/toolkit';
-import customerReducer from '../pages/Customer/customerSlice';
+import customerReducer from './CustomerSlice';
+import productReducer from './ProductSlice';
+import storeReducer from './StoreSlice';
+import salesReducer from './SalesSlice';
+
 
 export const store = configureStore({
-  reducer: {
-    customer: customerReducer,
-    // Add other slices here (e.g., product: productReducer)
-  },
+    reducer: {
+       
+        customerDetails: customerReducer,
+        productDetails: productReducer,
+        storeDetails: storeReducer,
+        salesDetails: salesReducer,
+    },
 });
